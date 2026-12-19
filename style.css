@@ -1,0 +1,256 @@
+:root {
+  --bg: #0b0a14;
+  --panel: #15132a;
+  --edge: #2d2a4d;
+  --ink: #e9e6f5;
+  --dim: #a39fc2;
+  --spark: #f28a2e;
+  --spark-dark: #7a3a10;
+  --steel: #7d8fb3;
+  --outline: #0d0b16;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--bg); color-scheme: dark; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* A night sky: a few fixed stars over a dusk glow. */
+  background:
+    radial-gradient(1px 1px at 12% 8%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 4%, #fff6 50%, transparent 51%),
+    radial-gradient(1px 1px at 44% 14%, #fff5 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 19%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 26% 23%, #fff4 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 27%, #fff6 50%, transparent 51%),
+    radial-gradient(ellipse 90% 40% at 50% 0%, #2a1f4a 0%, transparent 70%),
+    var(--bg);
+  background-repeat: no-repeat;
+}
+
+a { color: var(--spark); }
+
+img.logo, .icon, .robot, [data-px] svg, .emblem svg { image-rendering: pixelated; }
+
+/* Text in the game's own pixel font, drawn by site.js. */
+[data-px] { margin: 0; line-height: 0; }
+[data-px] svg { display: inline-block; max-width: 100%; height: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html:not(.js) [data-px] { line-height: 1.2; font: 700 1.4em/1.2 ui-monospace, monospace; letter-spacing: .08em; }
+
+/* --- Hero ------------------------------------------------------------- */
+.hero {
+  text-align: center;
+  padding: clamp(28px, 6vw, 64px) 16px 24px;
+}
+.logo {
+  width: min(1200px, 94vw);
+  height: auto;
+  filter: drop-shadow(0 8px 0 #0006);
+}
+.tagline {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 1.2em;
+  row-gap: 8px;
+}
+.tagline [data-px] { flex: 0 1 auto; }
+.lede {
+  max-width: 34em;
+  margin: 14px auto 0;
+  color: var(--dim);
+  font-size: 1.1rem;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px clamp(10px, 3vw, 20px);
+  background: #3a3f63;
+  border: 3px solid var(--outline);
+  box-shadow: inset 0 -4px 0 #0004, inset 0 3px 0 #fff2, 0 4px 0 var(--outline);
+  text-decoration: none;
+  transition: transform .08s, filter .08s;
+}
+.button.primary { background: var(--spark); box-shadow: inset 0 -4px 0 var(--spark-dark), inset 0 3px 0 #fff4, 0 4px 0 var(--outline); }
+.button:hover { filter: brightness(1.12); transform: translateY(-2px); }
+.button:active { transform: translateY(2px); }
+.button:focus-visible, .sound:focus-visible, summary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.meta { margin: 14px 0 0; color: var(--dim); font-size: .9rem; }
+.meta a { color: var(--dim); }
+
+/* A framed game screen. */
+.screen {
+  position: relative;
+  margin: 0;
+  background: #000;
+  border: 3px solid var(--outline);
+  box-shadow: 0 0 0 3px var(--edge), 0 18px 50px #0009;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.screen video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.trailer { max-width: 1120px; margin: 40px auto 0; }
+
+.sound {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 10px;
+  background: #0d0b16cc;
+  border: 2px solid #fff3;
+  cursor: pointer;
+}
+.sound:hover { background: #0d0b16; border-color: #fff8; }
+
+/* --- Sections --------------------------------------------------------- */
+main section { max-width: 1120px; margin: 0 auto; padding: 72px 16px 0; text-align: center; }
+h2 { margin-bottom: 10px !important; }
+.sub { color: var(--dim); margin: 14px auto 28px; max-width: 34em; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+  margin-top: 32px;
+  text-align: left;
+}
+.card {
+  background: var(--panel);
+  border: 3px solid var(--outline);
+  box-shadow: 0 0 0 3px var(--edge);
+  padding: 14px 14px 18px;
+}
+.card .screen { box-shadow: none; border-width: 2px; }
+.card h3 { margin-top: 18px; }
+.card p { margin: 12px 0 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 14px 0 0; padding: 0; }
+.tags li {
+  font-size: .8rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--dim);
+  border: 2px solid var(--edge);
+  padding: 2px 8px;
+}
+
+/* Weapon icons: 24 x 24 squares from the game's icon sheet, shown at 3x. */
+.icons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.icon {
+  --s: 3;
+  display: block;
+  width: calc(24px * var(--s));
+  height: calc(24px * var(--s));
+  background: url(assets/weapons.png) no-repeat;
+  background-size: calc(1080px * var(--s)) calc(24px * var(--s));
+  background-position: calc(var(--i) * -24px * var(--s)) 0;
+}
+.icons .slot {
+  padding: 6px;
+  background: var(--panel);
+  border: 3px solid var(--outline);
+  box-shadow: 0 0 0 2px var(--edge);
+  transition: transform .1s;
+}
+.icons .slot:hover { transform: translateY(-4px) rotate(-3deg); box-shadow: 0 0 0 2px var(--spark); }
+/* Twenty icons in even rows: ten across, or five where ten do not fit. */
+.arsenal .icons { max-width: 990px; margin: 0 auto; }
+@media (max-width: 1040px) { .arsenal .icons { max-width: 490px; } }
+
+.classes { display: grid; gap: 16px; text-align: left; }
+.class {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  background: var(--panel);
+  border: 3px solid var(--outline);
+  box-shadow: inset 6px 0 0 var(--c), 0 0 0 3px var(--edge);
+  padding: 14px 16px 14px 24px;
+}
+.class .emblem { line-height: 0; }
+.class p { margin: 8px 0 0; color: var(--dim); font-size: .95rem; }
+.class .icons { gap: 6px; justify-content: flex-end; }
+.class .icon { --s: 2; }
+.class .slot { padding: 4px; }
+@media (max-width: 760px) {
+  .class { grid-template-columns: auto 1fr; padding: 12px 10px 12px 18px; gap: 12px; }
+  .class .icons { grid-column: 1 / -1; justify-content: flex-start; gap: 4px; }
+  .class .slot { padding: 2px; }
+  .arsenal .icon { --s: 2; }
+  .arsenal .slot { padding: 4px; }
+  .arsenal .icons { max-width: 350px; }
+  .icons { gap: 8px; }
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+.gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 3px solid var(--outline);
+  box-shadow: 0 0 0 3px var(--edge);
+}
+
+.features ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 34px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--dim);
+}
+.features b { color: var(--ink); }
+
+/* Robots from the game's sprite sheet: 16 x 20 frames, one row per colour. */
+.squad { display: flex; justify-content: center; gap: 18px; margin-bottom: 22px; }
+.robot {
+  width: 64px;
+  height: 80px;
+  background: url(assets/robot.png) no-repeat;
+  background-size: 1024px 640px;
+  background-position: 0 calc(var(--row) * -80px);
+  animation: idle 1.1s steps(1) infinite;
+  animation-delay: calc(var(--row) * -0.3s);
+}
+.robot.wave { animation-name: wave; animation-duration: .7s; }
+@keyframes idle {
+  0% { background-position-x: 0; }
+  50% { background-position-x: -64px; }
+}
+@keyframes wave {
+  0% { background-position-x: calc(13 * -64px); }
+  50% { background-position-x: calc(14 * -64px); }
+}
+
+.help { max-width: 40em; margin: 34px auto 0; text-align: left; color: var(--dim); }
+.help summary { cursor: pointer; text-align: center; }
+.help p { margin: 10px 0; font-size: .95rem; }
+
+footer { text-align: center; padding: 64px 16px 40px; font-size: .9rem; }
+footer a { color: var(--dim); }
+
+@media (prefers-reduced-motion: reduce) {
+  .robot { animation: none; }
+  .button, .icons .slot { transition: none; }
+}
